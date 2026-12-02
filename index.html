@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calidad Musical — Guía Técnica de Estudio, Formatos y Audio Open-Source</title>
-  <meta name="description" content="Guía técnica e interactiva sobre calidad musical: formatos de audio (WAV, FLAC, MP3, AAC, Opus, Dolby AC-4), cadena de producción de estudio, diagnóstico de escucha y mejores repositorios open-source." />
-  <meta property="og:title" content="Calidad Musical — Guía Técnica de Audio y Formatos Hi-Fi" />
-  <meta property="og:description" content="Formatos de audio, cadena de estudio, diagnóstico de tu cadena de escucha y los mejores repositorios open-source de audio en GitHub." />
-  <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e0a13a' stroke-width='2.4' stroke-linecap='round'%3E%3Cline x1='4' y1='10' x2='4' y2='14'/%3E%3Cline x1='8' y1='6' x2='8' y2='18'/%3E%3Cline x1='12' y1='3' x2='12' y2='21'/%3E%3Cline x1='16' y1='7' x2='16' y2='17'/%3E%3Cline x1='20' y1='10' x2='20' y2='14'/%3E%3C/svg%3E" />
+  <meta name="google" content="notranslate" />
+  <title>Calidad Musical — Guía Técnica e Interactiva de Audio Hi-Fi</title>
+  <meta name="description" content="Guía técnica e interactiva sobre calidad musical: formatos de audio (WAV, FLAC, MP3, AAC, Opus, Dolby AC-4), prueba auditiva en vivo, cadena de estudio, diagnóstico de escucha y mejores repositorios open-source." />
+  <meta name="theme-color" content="#0c0d0f" />
+  <meta name="color-scheme" content="dark light" />
+  <!-- Aplica el tema guardado antes de pintar (evita parpadeo) -->
+  <script>
+    try { if (localStorage.getItem("cm_theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Google+Sans+Code:wght@400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./src/css/styles.css" />
+  <script defer src="./src/data/audio-data.js"></script>
+  <script defer src="./src/js/app.js"></script>
 </head>
 <body>
-  <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#inicio" class="brand" aria-label="Calidad Musical Inicio">
@@ -34,7 +38,7 @@
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="Navegación principal">
+      <nav class="nav-links" id="desktopNav" aria-label="Navegación principal">
         <a href="#formatos">Formatos</a>
         <a href="#estudio">Cadena de estudio</a>
         <a href="#diagnostico">Diagnóstico</a>
@@ -44,7 +48,7 @@
       </nav>
 
       <div>
-        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar tema">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro" aria-pressed="false">
           <span id="themeIcon" aria-hidden="true">☀️</span>
           <span id="themeLabel">Modo claro</span>
         </button>
@@ -52,7 +56,7 @@
     </div>
   </header>
 
-  <nav class="mobile-nav" aria-label="Navegación móvil">
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">
     <a href="#formatos">Formatos</a>
     <a href="#estudio">Cadena de estudio</a>
     <a href="#diagnostico">Diagnóstico</a>
@@ -62,7 +66,6 @@
   </nav>
 
   <main id="inicio">
-    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
@@ -70,8 +73,8 @@
           <h1>Entiende la calidad real de la música que escuchas.</h1>
           <p class="hero-lead">
             Desde la captura en el estudio y el formato FLAC sin pérdida hasta el audio espacial
-            Dolby AC-4. Explora cómo nace el sonido de alta fidelidad, diagnostica tu equipo y
-            descubre los mejores repositorios open-source de GitHub.
+            Dolby AC-4. Escucha el corte de frecuencias en tiempo real, diagnostica tu equipo y
+            explora los mejores repositorios open-source de GitHub.
           </p>
           <div class="hero-cta">
             <a href="#estudio" class="btn btn-primary">Ver cadena de estudio</a>
@@ -94,11 +97,14 @@
           </div>
         </div>
 
-        <!-- Live Studio Spectrum Analyzer -->
-        <div class="studio-panel" aria-label="Simulador de respuesta en frecuencia por formato">
+        <!-- Live Studio Spectrum Analyzer + Web Audio Demo -->
+        <div class="studio-panel" id="analyzerPanel" aria-label="Analizador y prueba auditiva por formato">
           <div class="panel-header">
-            <span class="panel-title mono">Analizador de corte espectral</span>
-            <span class="panel-status mono">● Señal simulada</span>
+            <span class="panel-title mono">Analizador espectral en vivo</span>
+            <button id="audioToggleBtn" class="audio-play-btn mono" type="button">
+              <span id="audioToggleIcon">▶</span>
+              <span id="audioToggleText">Escuchar prueba A/B</span>
+            </button>
           </div>
 
           <div class="preset-tabs" role="tablist" aria-label="Seleccionar formato de prueba">
@@ -109,7 +115,8 @@
           </div>
 
           <div class="canvas-wrap">
-            <canvas id="spectrumCanvas" width="520" height="210"></canvas>
+            <canvas id="spectrumCanvas" width="520" height="205" aria-label="Espectro de frecuencias simulado"></canvas>
+              <span class="canvas-hint mono" id="canvasHint">Pasa el cursor para medir</span>
           </div>
 
           <div class="analyzer-readout">
@@ -126,14 +133,23 @@
               <span id="roLoss" class="readout-value mono">0% (Exacto)</span>
             </div>
           </div>
-          <p id="roNote" class="analyzer-note">
-            FLAC 16-bit / 44.1 kHz reconstruye el 100% de las muestras del máster de CD ocupando ~35–45% menos que WAV.
+          <div class="analyzer-controls">
+              <label for="volumeSlider">Volumen
+                <input id="volumeSlider" type="range" min="0" max="100" value="50" aria-label="Volumen de la prueba" />
+              </label>
+              <label for="autoAB">
+                <input id="autoAB" type="checkbox" />
+                Alternar A/B automático (MP3 128 ↔ FLAC cada 3 s)
+              </label>
+            </div>
+            <p id="roNote" class="analyzer-note">
+            Pulsa «Escuchar prueba A/B» y cambia entre MP3 128 y FLAC CD para oír en tus propios audífonos cómo el filtro recorta el brillo y el aire de los agudos.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- 01: Formats + Spatial + Evolution -->
+    <!-- 01: Formats -->
     <section id="formatos" class="block">
       <div class="container">
         <div class="section-head">
@@ -141,7 +157,7 @@
             <p class="kicker mono">01 · Formatos de audio: todo lo que necesitas saber</p>
             <h2>Del WAV de estudio al audio espacial en streaming</h2>
             <p>
-              Explora los estándares que definieron el audio digital — desde la compresión perceptual hasta FLAC Hi-Res y los códecs inmersivos como Dolby AC-4.
+              Filtra por tipo de compresión o envía cualquier formato directo al analizador superior para inspeccionar su corte espectral.
             </p>
           </div>
 
@@ -208,7 +224,7 @@
             <p class="kicker mono">02 · Producción y estudio</p>
             <h2>La cadena del estudio: del micrófono a tus audífonos</h2>
             <p>
-              La calidad musical no nace en el formato final, sino en todo el recorrido de producción. Explora cada etapa para entender dónde se gana —y dónde se pierde— la fidelidad real.
+              La calidad musical no nace en el formato final, sino en todo el recorrido de producción. Haz clic en cada etapa para explorar sus parámetros reales.
             </p>
           </div>
         </div>
@@ -339,7 +355,7 @@
               </div>
               <div class="rec-tile">
                 <div class="label mono">Repo recomendado</div>
-                <div id="recRepo" class="val"><a href="#repositorios">AutoEq →</a></div>
+                <div id="recRepo" class="val"></div>
               </div>
             </div>
           </div>
@@ -347,7 +363,7 @@
       </div>
     </section>
 
-    <!-- 04: How to Download & Enjoy Lossless Music -->
+    <!-- 04: How to Download & Interactive Checklist -->
     <section id="disfrutar" class="block">
       <div class="container">
         <div class="section-head">
@@ -355,7 +371,7 @@
             <p class="kicker mono">04 · Guía práctica de escucha</p>
             <h2>¿Cómo conseguir y disfrutar música en alta calidad?</h2>
             <p>
-              Tener un archivo FLAC no mejora nada si tu cadena de reproducción lo comprime antes de llegar a tus oídos. Aquí tienes las fuentes legítimas y la lista de verificación real.
+              Fuentes legítimas para obtener audio sin pérdida y una lista interactiva para verificar tu propia configuración Hi-Fi.
             </p>
           </div>
         </div>
@@ -380,25 +396,45 @@
           </div>
 
           <div class="panel-shell">
-            <p class="kicker mono" style="margin-bottom: 12px;">Checklist para no desperdiciar tu audio</p>
-            <ul class="clean-list">
-              <li>
-                <strong>1. Cable o códec avanzado frente a Bluetooth básico</strong>
-                <span>Bluetooth SBC/AAC recomprime tu FLAC a lossy. Usa cable (3.5 mm / USB-C DAC) o códecs de alta tasa como LDAC / aptX Lossless.</span>
+            <div class="checklist-progress">
+              <span class="kicker mono" style="margin: 0;">Tu Checklist Hi-Fi interactivo</span>
+              <span id="checkScore" class="mono">0 / 4 verificados</span>
+            </div>
+            <div class="checklist-bar" aria-hidden="true"><div class="checklist-bar-fill" id="checkBar"></div></div>
+            <ul class="clean-list" id="interactiveChecklist">
+              <li class="check-item">
+                <input type="checkbox" id="chk1" />
+                <label for="chk1" style="cursor: pointer;">
+                  <strong>Usar cable o códec avanzado frente a Bluetooth básico</strong>
+                  <span>Bluetooth SBC/AAC recomprime tu FLAC. Usa cable (3.5 mm / USB-C DAC) o LDAC / aptX Lossless.</span>
+                </label>
               </li>
-              <li>
-                <strong>2. Modo exclusivo (WASAPI / ASIO / CoreAudio)</strong>
-                <span>Evita que el mezclador del sistema operativo remuestree todas tus pistas a una sola frecuencia fija.</span>
+              <li class="check-item">
+                <input type="checkbox" id="chk2" />
+                <label for="chk2" style="cursor: pointer;">
+                  <strong>Activar modo exclusivo (WASAPI / ASIO / CoreAudio)</strong>
+                  <span>Evita que el mezclador del sistema operativo remuestree tus pistas a una frecuencia fija.</span>
+                </label>
               </li>
-              <li>
-                <strong>3. Audita el espectrograma de tus archivos</strong>
-                <span>Abre tus FLAC en <strong>Spek</strong>: un corte horizontal recto en 16 o 20 kHz delata un MP3 inflado, no un lossless real.</span>
+              <li class="check-item">
+                <input type="checkbox" id="chk3" />
+                <label for="chk3" style="cursor: pointer;">
+                  <strong>Auditar el espectrograma de tus archivos con Spek</strong>
+                  <span>Un corte recto en 16 o 20 kHz delata un MP3 inflado, no un FLAC real.</span>
+                </label>
               </li>
-              <li>
-                <strong>4. Invierte primero en audífonos/monitores y ecualización</strong>
-                <span>Un buen par de audífonos calibrados con <strong>AutoEq</strong> supera con creces cualquier cambio de cable o reproductor exótico.</span>
+              <li class="check-item">
+                <input type="checkbox" id="chk4" />
+                <label for="chk4" style="cursor: pointer;">
+                  <strong>Calibrar tus audífonos con AutoEq</strong>
+                  <span>Aplicar una curva paramétrica medida aporta mucha más mejora real que cambiar cables.</span>
+                </label>
               </li>
             </ul>
+            <div class="checklist-footer">
+              <span id="checkMsg">Marca lo que ya aplicas en tu equipo.</span>
+              <button id="checkReset" class="link-btn" type="button">Reiniciar</button>
+            </div>
           </div>
         </div>
       </div>
@@ -426,6 +462,7 @@
           </div>
         </div>
 
+        <p class="result-count mono" id="repoCount" aria-live="polite"></p>
         <div class="grid-3" id="repoGrid"></div>
       </div>
     </section>
@@ -445,7 +482,8 @@
 
         <div class="glossary-controls">
           <div class="search-box">
-            <input id="glossarySearch" type="search" placeholder="Buscar término (ej. Nyquist, Atmos, LUFS, DAC, FLAC...)" aria-label="Buscar en el glosario" />
+            <input id="glossarySearch" type="search" placeholder="Buscar término (ej. Nyquist, Atmos, LUFS, DAC, FLAC...)" aria-label="Buscar en el glosario" autocomplete="off" />
+            <button id="glossaryClear" class="search-clear" type="button" aria-label="Limpiar búsqueda">✕</button>
           </div>
           <div class="filter-row" id="glossaryFilters">
             <button class="chip active" data-cat="all" type="button">Todos</button>
@@ -455,6 +493,7 @@
           </div>
         </div>
 
+        <p class="result-count mono" id="glossaryCount" aria-live="polite"></p>
         <div class="grid-2" id="glossaryGrid"></div>
       </div>
     </section>
@@ -506,7 +545,6 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer>
     <div class="container">
       <div class="footer-inner">
@@ -519,9 +557,9 @@
       </div>
 
       <div class="origin-row">
-        <div class="origin-logos" aria-hidden="true">
-          <img src="./assets/origin/logo-unap.png" alt="UNAP" loading="lazy" onerror="this.style.display='none'" />
-          <img src="./assets/origin/logo-facultad.png" alt="FISI" loading="lazy" onerror="this.style.display='none'" />
+        <div class="origin-logos">
+          <img src="./assets/origin/logo-unap.png" alt="UNAP" loading="lazy" onerror="this.remove()" />
+          <img src="./assets/origin/logo-facultad.png" alt="FISI" loading="lazy" onerror="this.remove()" />
         </div>
         <p class="origin-note">
           Origen del proyecto: iniciado por Stif Anderson Arévalo Quintana en Informática II (2024-II) — Facultad de Ingeniería de Sistemas e Informática (FISI), Universidad Nacional de la Amazonía Peruana (UNAP), remodelado como guía abierta de calidad musical.
@@ -530,6 +568,7 @@
     </div>
   </footer>
 
-  <script type="module" src="./src/js/app.js"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <button id="toTop" class="to-top" type="button" aria-label="Volver arriba">↑</button>
 </body>
 </html>
