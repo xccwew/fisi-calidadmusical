@@ -1,0 +1,86 @@
+name: Quality & Integrity Check
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Validate HTML, CSS & JS Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check src/data/audio-data.js
+          node --check src/js/app.js
+
+      - name: Verify project structure, data schema & DOM anchors
+        run: |
+          node - <<'EOF'
+          const fs = require("fs");
+          const assert = require("assert");
+
+          // 1. Required files
+          const requiredFiles = [
+            "index.html",
+            "README.md",
+            "LICENSE",
+            "assets/img/banner.svg",
+            "src/css/styles.css",
+            "src/data/audio-data.js",
+            "src/js/app.js",
+            "docs/ARCHITECTURE.md"
+          ];
+          for (const file of requiredFiles) {
+            assert(fs.existsSync(file), "Missing required file: " + file);
+          }
+
+          // 2. Data schema integrity
+          global.window = {};
+          require("./src/data/audio-data.js");
+          const data = global.window.CM_DATA;
+          assert(data && typeof data === "object", "window.CM_DATA was not exported");
+          assert(Array.isArray(data.AUDIO_FORMATS) && data.AUDIO_FORMATS.length >= 8, "Expected >= 8 audio formats");
+          assert(Array.isArray(data.STUDIO_STAGES) && data.STUDIO_STAGES.length === 5, "Expected 5 studio stages");
+          assert(Array.isArray(data.AUDIO_REPOS) && data.AUDIO_REPOS.length >= 9, "Expected >= 9 curated repos");
+          assert(Array.isArray(data.GLOSSARY_TERMS) && data.GLOSSARY_TERMS.length >= 10, "Expected >= 10 glossary terms");
+
+          for (const fmt of data.AUDIO_FORMATS) {
+            assert(data.ANALYZER_PRESETS[fmt.presetTarget], "Unknown presetTarget in format " + fmt.id);
+          }
+          for (const repo of data.AUDIO_REPOS) {
+            assert(/^https:\/\/github\.com\/[^/]+\/[^/]+$/.test(repo.url), "Invalid GitHub URL: " + repo.url);
+          }
+
+          // 3. Critical HTML & CSS hooks
+          const html = fs.readFileSync("index.html", "utf8");
+          const requiredIds = [
+            "themeToggle",
+            "spectrumCanvas",
+            "audioToggleBtn",
+            "formatGrid",
+            "studioTabs",
+            "diagSource",
+            "interactiveChecklist",
+            "repoGrid",
+            "glossaryGrid"
+          ];
+          for (const id of requiredIds) {
+            assert(html.includes('id="' + id + '"'), "Missing DOM id in index.html: " + id);
+          }
+
+          const css = fs.readFileSync("src/css/styles.css", "utf8");
+          assert(css.includes('html[data-theme="dark"]'), "Missing dark theme selector in styles.css");
+          assert(css.includes('html[data-theme="light"]'), "Missing light theme selector in styles.css");
+
+          console.log("All integrity checks passed successfully!");
+          EOF
