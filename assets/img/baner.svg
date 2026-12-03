@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Calidad Musical — Guía Técnica e Interactiva de Audio Hi-Fi">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c0d0f" />
+      <stop offset="100%" stop-color="#14171d" />
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#191c23" />
+      <stop offset="100%" stop-color="#111318" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect width="1200" height="340" rx="18" fill="url(#bgGrad)" />
+  <rect x="1" y="1" width="1198" height="338" rx="17" fill="none" stroke="#2a2f3a" stroke-width="2" />
+
+  <!-- Top Accent Line -->
+  <rect x="56" y="1" width="140" height="2" fill="#e0a13a" />
+
+  <!-- Brand Icon + Kicker -->
+  <g transform="translate(56, 52)">
+    <rect x="0" y="0" width="38" height="38" rx="9" fill="#1a1d23" stroke="#343a46" stroke-width="1.5" />
+    <line x1="9" y1="16" x2="9" y2="22" stroke="#e0a13a" stroke-width="2.4" stroke-linecap="round" />
+    <line x1="14" y1="11" x2="14" y2="27" stroke="#e0a13a" stroke-width="2.4" stroke-linecap="round" />
+    <line x1="19" y1="7" x2="19" y2="31" stroke="#e0a13a" stroke-width="2.4" stroke-linecap="round" />
+    <line x1="24" y1="12" x2="24" y2="26" stroke="#34c38f" stroke-width="2.4" stroke-linecap="round" />
+    <line x1="29" y1="15" x2="29" y2="23" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" />
+
+    <text x="52" y="16" fill="#e0a13a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.6">ESTUDIO · HI-FI · SPATIAL AUDIO</text>
+    <text x="52" y="33" fill="#8b93a2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">v2.0 · Vanilla Web Audio API · Zero-Build</text>
+  </g>
+
+  <!-- Main Title & Subtitle -->
+  <text x="56" y="152" fill="#f2f3f5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.2">Calidad Musical</text>
+  <text x="56" y="192" fill="#a7adb8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="400">Del micrófono del estudio y FLAC sin pérdida hasta Dolby AC-4.</text>
+  <text x="56" y="220" fill="#a7adb8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="400">Analizador en vivo, prueba auditiva A/B y ecosistema open-source.</text>
+
+  <!-- Bottom Feature Pills -->
+  <g transform="translate(56, 254)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">
+    <rect x="0" y="0" width="136" height="32" rx="7" fill="#1a1d23" stroke="#2f3542" />
+    <circle cx="16" cy="16" r="4" fill="#e0a13a" />
+    <text x="28" y="20" fill="#f2f3f5">8 Formatos</text>
+
+    <rect x="148" y="0" width="166" height="32" rx="7" fill="#1a1d23" stroke="#2f3542" />
+    <circle cx="164" cy="16" r="4" fill="#34c38f" />
+    <text x="176" y="20" fill="#f2f3f5">Prueba A/B Real</text>
+
+    <rect x="326" y="0" width="168" height="32" rx="7" fill="#1a1d23" stroke="#2f3542" />
+    <circle cx="342" cy="16" r="4" fill="#38bdf8" />
+    <text x="354" y="20" fill="#f2f3f5">5 Etapas Estudio</text>
+
+    <rect x="506" y="0" width="154" height="32" rx="7" fill="#1a1d23" stroke="#2f3542" />
+    <circle cx="522" cy="16" r="4" fill="#e06c53" />
+    <text x="534" y="20" fill="#f2f3f5">9 Repos GitHub</text>
+  </g>
+
+  <!-- Right Studio Spectrum Analyzer Card -->
+  <g transform="translate(748, 42)">
+    <rect x="0" y="0" width="396" height="256" rx="14" fill="url(#panelGrad)" stroke="#313744" stroke-width="1.5" />
+
+    <!-- Card Header -->
+    <text x="20" y="30" fill="#a7adb8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1">ANALIZADOR ESPECTRAL</text>
+    <rect x="274" y="14" width="102" height="24" rx="6" fill="#162922" stroke="#34c38f" stroke-width="1" />
+    <text x="325" y="30" text-anchor="middle" fill="#34c38f" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">FLAC 24/96</text>
+
+    <!-- Plot Box -->
+    <rect x="20" y="48" width="356" height="142" rx="8" fill="#0d0f13" stroke="#232730" />
+
+    <!-- Subtle Horizontal Grid -->
+    <line x1="32" y1="80" x2="364" y2="80" stroke="#1c2028" stroke-width="1" />
+    <line x1="32" y1="115" x2="364" y2="115" stroke="#1c2028" stroke-width="1" />
+    <line x1="32" y1="150" x2="364" y2="150" stroke="#1c2028" stroke-width="1" />
+
+    <!-- Spectrum Bars -->
+    <g transform="translate(34, 172) scale(1, -1)">
+      <rect x="0" y="0" width="8" height="86" rx="2" fill="#e0a13a" />
+      <rect x="13" y="0" width="8" height="94" rx="2" fill="#e0a13a" />
+      <rect x="26" y="0" width="8" height="104" rx="2" fill="#e0a13a" />
+      <rect x="39" y="0" width="8" height="110" rx="2" fill="#e0a13a" />
+      <rect x="52" y="0" width="8" height="106" rx="2" fill="#e0a13a" />
+      <rect x="65" y="0" width="8" height="98" rx="2" fill="#e0a13a" />
+      <rect x="78" y="0" width="8" height="88" rx="2" fill="#e0a13a" />
+      <rect x="91" y="0" width="8" height="82" rx="2" fill="#e0a13a" />
+      <rect x="104" y="0" width="8" height="90" rx="2" fill="#e0a13a" />
+      <rect x="117" y="0" width="8" height="95" rx="2" fill="#e0a13a" />
+      <rect x="130" y="0" width="8" height="86" rx="2" fill="#e0a13a" />
+      <rect x="143" y="0" width="8" height="76" rx="2" fill="#e0a13a" />
+      <rect x="156" y="0" width="8" height="68" rx="2" fill="#e0a13a" />
+      <rect x="169" y="0" width="8" height="62" rx="2" fill="#e0a13a" />
+      <rect x="182" y="0" width="8" height="58" rx="2" fill="#e0a13a" />
+      <rect x="195" y="0" width="8" height="54" rx="2" fill="#e0a13a" />
+      <rect x="208" y="0" width="8" height="50" rx="2" fill="#e0a13a" />
+      <rect x="221" y="0" width="8" height="46" rx="2" fill="#34c38f" />
+      <rect x="234" y="0" width="8" height="42" rx="2" fill="#34c38f" />
+      <rect x="247" y="0" width="8" height="38" rx="2" fill="#34c38f" />
+      <rect x="260" y="0" width="8" height="33" rx="2" fill="#34c38f" />
+      <rect x="273" y="0" width="8" height="28" rx="2" fill="#34c38f" />
+      <rect x="286" y="0" width="8" height="22" rx="2" fill="#38bdf8" />
+      <rect x="299" y="0" width="8" height="16" rx="2" fill="#38bdf8" />
+      <rect x="312" y="0" width="8" height="11" rx="2" fill="#38bdf8" />
+    </g>
+
+    <!-- Cutoff Marker Line -->
+    <line x1="326" y1="56" x2="326" y2="172" stroke="#34c38f" stroke-width="1.5" stroke-dasharray="4 4" />
+    <text x="320" y="68" text-anchor="end" fill="#34c38f" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">48.0 kHz</text>
+
+    <!-- Frequency Labels -->
+    <g fill="#6f7785" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">
+      <text x="38" y="184">60 Hz</text>
+      <text x="128" y="184">1 kHz</text>
+      <text x="224" y="184">16 kHz</text>
+      <text x="312" y="184">48 kHz</text>
+    </g>
+
+    <!-- Bottom Telemetry Readout -->
+    <text x="20" y="216" fill="#7b8290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">TECHO ÚTIL</text>
+    <text x="20" y="235" fill="#f2f3f5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">22.05 – 48 kHz</text>
+
+    <text x="164" y="216" fill="#7b8290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">RANGO DINÁMICO</text>
+    <text x="164" y="235" fill="#f2f3f5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">96 – 144 dB</text>
+
+    <text x="292" y="216" fill="#7b8290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">PÉRDIDA</text>
+    <text x="292" y="235" fill="#34c38f" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">0% Exacto</text>
+  </g>
+</svg>
